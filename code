@@ -1,0 +1,38 @@
+ #include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int vehicleNo;
+    int contactNo;
+    char owner[100];
+    int n;
+
+    fp = fopen("vehicle_info.txt", "a");
+   
+    printf("How many vehicle records do you want to store? ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+      
+        printf("Enter Vehicle Number : ");
+        scanf("%d", &vehicleNo);
+
+        printf("Enter Owner Name: ");
+        scanf("%s", owner); 
+        
+        printf("Enter Contact Number : ");
+        scanf("%d", &contactNo);
+
+      
+        fprintf(fp, "Vehicle No: %d\n", vehicleNo);
+        fprintf(fp, "Owner Name: %s\n", owner);
+        fprintf(fp, "Contact No: %d\n", contactNo);
+        fprintf(fp, "------------------------\n");
+    }
+            printf("Data Saved in the file");
+
+
+    fclose(fp);
+
+    return 0;
+}
